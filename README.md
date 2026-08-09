@@ -10,7 +10,7 @@ and that's fine.
 
 | Folder | Description | Status |
 | --- | --- | --- |
-| _(none yet)_ | | |
+| [hello-world](hello-world) | Hello world, hyperlinked as a Rickroll | working |
 
 ## Getting started
 

@@ -31,6 +31,7 @@ jobs:
 
       - name: Build every experiment
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp docs/index.html _site/index.html || true
           for dir in */; do

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install root tooling
+        run: pnpm install
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build every experiment
+        run: |
+          set -euo pipefail
+          for dir in */; do
+            name="${dir%/}"
+            if [ "$name" = "_template" ] || [ ! -f "$dir/package.json" ]; then
+              continue
+            fi
+            echo "Building $name"
+            (cd "$dir" && pnpm install && pnpm build)
+          done
