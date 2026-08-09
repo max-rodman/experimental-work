@@ -1,0 +1,25 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.python-version
+
+# Node
+node_modules/
+.pnpm-store/
+dist/
+build/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# General
+*.log
+.cache/
