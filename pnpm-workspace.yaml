@@ -1,3 +1,5 @@
 packages:
   - "*"
   - "!_template"
+allowBuilds:
+  esbuild: true
